@@ -10,7 +10,7 @@
 | Pixel-probability inference | Tested |
 | Masked localization metrics | Tested |
 | Distribution package installation on a clean environment | Pending |
-| Validated comparative scientific results | Pending |
+| Reference control and matched depth comparison | Completed on reused development region; reference retained |
 | Independent cross-scroll evaluation | Pending |
 | Community-format interoperability | Pending verification |
 | Public weights and data artifacts | Pending rights review |

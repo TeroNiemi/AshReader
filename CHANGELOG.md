@@ -6,3 +6,4 @@
 - Provides training, checkpoint continuation, preprocessing, inference and masked evaluation commands.
 - Includes an offline synthetic demonstration, regression tests and scientific-method documentation.
 - Defines procedures for separately reviewed data and model artifacts.
+- Adds a completed development reference-control evaluation, a quantitative figure and a documented scientific decision to retain the reference method.

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="330" viewBox="0 0 850 330" role="img" aria-labelledby="title desc">
+<title id="title">Reference control evaluation</title><desc id="desc">Reference and retrained reference performance on a reused development region; pooled AP compared with tile-constant pooled AP.</desc>
+<rect width="850" height="330" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#18384a" font-size="14">
+<text x="26" y="32" font-size="21" font-weight="bold">Reference control evaluation</text>
+<text x="26" y="54" fill="#536773">Previously used development region · 43 mixed tiles · retrained mean of three seeds</text>
+<text x="40" y="89" font-weight="bold">Within-tile ROC AUC</text>
+<text x="465" y="89" font-weight="bold">Pooled average precision</text>
+<line x1="145.0" x2="145.0" y1="105" y2="244" stroke="#d7e1e6"/>
+<text x="145.0" y="263" text-anchor="middle">0.50</text>
+<line x1="223.3" x2="223.3" y1="105" y2="244" stroke="#d7e1e6"/>
+<text x="223.3" y="263" text-anchor="middle">0.52</text>
+<line x1="301.7" x2="301.7" y1="105" y2="244" stroke="#d7e1e6"/>
+<text x="301.7" y="263" text-anchor="middle">0.54</text>
+<line x1="380.0" x2="380.0" y1="105" y2="244" stroke="#d7e1e6"/>
+<text x="380.0" y="263" text-anchor="middle">0.56</text>
+<text x="40" y="140">Initialization</text>
+<circle cx="288.5" cy="136" r="7" fill="#64798b"/>
+<text x="288.5" y="123" text-anchor="middle" font-weight="bold">0.5366</text>
+<text x="40" y="209">Retrained</text>
+<circle cx="289.8" cy="205" r="7" fill="#156e84"/>
+<text x="289.8" y="192" text-anchor="middle" font-weight="bold">0.5370</text>
+<line x1="575.0" x2="575.0" y1="105" y2="244" stroke="#d7e1e6"/>
+<text x="575.0" y="263" text-anchor="middle">0.0</text>
+<line x1="681.5" x2="681.5" y1="105" y2="244" stroke="#d7e1e6"/>
+<text x="681.5" y="263" text-anchor="middle">0.5</text>
+<line x1="788.0" x2="788.0" y1="105" y2="244" stroke="#d7e1e6"/>
+<text x="788.0" y="263" text-anchor="middle">1.0</text>
+<text x="465" y="125" font-size="11">Initialization model</text>
+<rect x="575" y="112" width="131.8" height="18" fill="#64798b"/>
+<text x="712.8" y="125" font-size="12">0.619</text>
+<text x="465" y="155" font-size="11">Tile constant</text>
+<rect x="575" y="142" width="134.2" height="18" fill="#c08c4b"/>
+<text x="715.2" y="155" font-size="12">0.630</text>
+<text x="465" y="201" font-size="11">Retrained model</text>
+<rect x="575" y="188" width="133.6" height="18" fill="#156e84"/>
+<text x="714.6" y="201" font-size="12">0.627</text>
+<text x="465" y="231" font-size="11">Tile constant</text>
+<rect x="575" y="218" width="136.6" height="18" fill="#c08c4b"/>
+<text x="717.6" y="231" font-size="12">0.642</text>
+<text x="26" y="307" fill="#536773">AUC axis 0.50–0.56; AP axis 0–1. Higher tile-constant AP highlights between-tile ranking effects.</text>
+</g></svg>

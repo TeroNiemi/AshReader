@@ -2,9 +2,20 @@
 
 ## Scientific evidence
 
-Comparative scientific results are pending a complete, predefined evaluation. No measured improvement over a reference method, independent cross-scroll generalization, or recovered readable text is claimed in this release candidate.
+### Reference control on the development region
 
-Future results will report the within-tile ROC AUC primary endpoint, matched reference comparisons, pooled AP, tile-constant pooled AP, within-tile AP lift, eligible tile counts, ink prevalence and uncertainty. Evaluation conditions and material limitations will accompany any reported comparison.
+The fixed-depth reference was evaluated on a previously used spatial region of PHerc. 139. Comparative training used the Paris 4 and PHerc. 1667 cohorts, a common reference initialization, matched sample/augmentation streams, three seeds and 5,184 training examples per seed at the primary endpoint. The evaluation included 43 mixed-class tiles and 1,124,613 masked pixels with ink prevalence 0.511444. The region was excluded from training but has informed prior development decisions.
+
+| Reference control | Mean within-tile AUC | Pooled AP | Tile-constant AP | AP lift |
+|---|---:|---:|---:|---:|
+| Reference initialization | 0.536632 | 0.618549 | 0.630174 | 0.041190 |
+| Matched reference retraining (three-seed mean) | 0.536958 | 0.627377 | 0.641537 | 0.043914 |
+
+The retrained reference's AUC seed SD was 0.000841. Tile-constant pooled AP exceeds model pooled AP for both controls, emphasizing the need for within-tile localization metrics.
+
+![Reference evaluation](assets/development_reference.svg)
+
+A completed matched comparison of alternative depth coverages did not meet the predeclared promotion criterion of at least +0.01 paired mean within-tile AUC, consistent gains across seeds and no material deterioration in secondary metrics. The fixed 48-channel reference remains the release candidate. This is a development result without independent cross-scroll validation or evidence of recovered readable text. Exact trained weights, cohort manifests and benchmark configuration are pending separate provenance and distribution review; the included from-scratch software recipe does not reproduce this initialized comparison on its own.
 
 ## Software verification
 
