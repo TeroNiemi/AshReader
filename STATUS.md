@@ -1,0 +1,19 @@
+# Software status
+
+**0.1.0rc1 — reference implementation candidate**
+
+| Capability | Status |
+|---|---|
+| Fixed-window CT encoder–decoder | Implementation parity verified |
+| Aligned NumPy tile validation and preparation | Tested |
+| CPU training and checkpoint continuation | Tested on synthetic fixtures |
+| Pixel-probability inference | Tested |
+| Masked localization metrics | Tested |
+| Distribution package installation on a clean environment | Pending |
+| Validated comparative scientific results | Pending |
+| Independent cross-scroll evaluation | Pending |
+| Community-format interoperability | Pending verification |
+| Public weights and data artifacts | Pending rights review |
+| Software license and citation approval | Pending |
+
+See [Results](RESULTS.md) for the scope of reported evidence and [Limitations](LIMITATIONS.md) for scientific context.

@@ -1,0 +1,13 @@
+{
+  "steps": 1000,
+  "tiles_per_cohort": 4,
+  "seed": 79,
+  "lr": 0.0004,
+  "weight_decay": 0.01,
+  "dice_weight": 0.4,
+  "depth_jitter": 3,
+  "clip": 1.0,
+  "checkpoint_every": 20,
+  "threads": 8,
+  "max_seconds": 3600
+}

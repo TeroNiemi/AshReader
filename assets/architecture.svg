@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-labelledby="title desc">
+  <title id="title">AshReader reference encoder-decoder</title>
+  <desc id="desc">The central 48 depth channels are normalized and encoded at three resolutions, with skip connections to the decoder and a pixel probability output.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#35586d"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="320" rx="8" fill="#f7fafb"/>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#153644" text-anchor="middle">
+    <g fill="#d5e8ec" stroke="#527784" stroke-width="1.5">
+      <rect x="24" y="110" width="120" height="90" rx="6"/>
+      <rect x="184" y="110" width="120" height="90" rx="6"/>
+      <rect x="344" y="160" width="116" height="80" rx="6"/>
+      <rect x="504" y="160" width="116" height="80" rx="6"/>
+      <rect x="660" y="110" width="116" height="90" rx="6"/>
+      <rect x="808" y="110" width="70" height="90" rx="6" fill="#e6dfc7" stroke="#9b824b"/>
+      <rect x="344" y="258" width="276" height="43" rx="6" fill="#bed8dd"/>
+    </g>
+    <g stroke="#35586d" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M144 155 H184"/><path d="M304 155 H324 V200 H344"/>
+      <path d="M402 240 V250 H460 V258"/><path d="M562 258 V240"/>
+      <path d="M620 200 H640 V155 H660"/><path d="M776 155 H808"/>
+      <path d="M402 160 V142 H562 V160" stroke-dasharray="5 5"/>
+      <path d="M244 110 V80 H718 V110" stroke-dasharray="5 5"/>
+    </g>
+    <text x="450" y="31" font-size="20" font-weight="bold">Fixed-depth CT ink localization</text>
+    <text x="84" y="137" font-weight="bold">CT input</text><text x="84" y="157">48 depths</text><text x="84" y="178">128 × 128</text>
+    <text x="244" y="137" font-weight="bold">Encoder</text><text x="244" y="157">24 channels</text><text x="244" y="178">128 × 128</text>
+    <text x="402" y="183" font-weight="bold">Encoder</text><text x="402" y="203">48 channels</text><text x="402" y="223">64 × 64</text>
+    <text x="482" y="284" font-weight="bold">Bottleneck · 96 channels · 32 × 32</text>
+    <text x="562" y="183" font-weight="bold">Decoder</text><text x="562" y="203">48 channels</text><text x="562" y="223">64 × 64</text>
+    <text x="718" y="137" font-weight="bold">Decoder</text><text x="718" y="157">24 channels</text><text x="718" y="178">128 × 128</text>
+    <text x="843" y="137" font-weight="bold">Ink</text><text x="843" y="157">prob.</text><text x="843" y="178">128²</text>
+    <text x="480" y="72" font-size="12" fill="#527784">Skip connections</text>
+  </g>
+</svg>
