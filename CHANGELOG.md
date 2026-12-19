@@ -10,3 +10,4 @@
 - Records the completed matched depth-weighting comparison and the evidence-based decision to retain the reference implementation.
 - Records the capacity-matched residual-feature comparison and its implications for the reference model.
 - Adds a two-direction fresh-initialization development transfer comparison, measured reference performance, and a corresponding quantitative figure.
+- Records the matched local depth-profile and spatial pair-ranking comparison and the decision to retain the reference implementation.

@@ -21,6 +21,8 @@ A subsequent fixed-budget comparison with three fresh seeds and 1,728 training e
 
 A capacity-matched residual-feature comparison with three further fixed seeds examined local spatial contrast, axial differences and directional texture residuals, while retaining the original CT channels. None met the +0.01 paired AUC promotion threshold against the duplicate-input control, and none improved the original matched 48-channel reference on the development check split. Additional input channels alone changed performance, so a capacity-matched control is important for interpreting these methods. These findings are scoped to the tested initialization, feature definitions and budget.
 
+A fresh-initialization factorial comparison also tested locally standardized depth profiles transformed into axial cosine coefficients, with and without explicit ranking of nearby oppositely labeled pixels. With 3,456 training examples per seed and two fixed seeds, the combined method did not surpass its capacity-matched ranking control on the reused development check region. The tested objective and representation are therefore excluded from the reference release. This result is specific to the tested sampling, feature definitions and optimization budget.
+
 ### Fresh-initialization cross-scroll development evaluation
 
 To examine transfer across distinct scrolls, models were initialized from scratch and trained on one cohort while excluding the other. Each held-out cohort contained a fixed, uniformly sampled set of 256 tiles selected without using the labels. Two seeds and 3,456 training examples per seed were used for each model and fold. The following reference results are evaluated separately by fold.

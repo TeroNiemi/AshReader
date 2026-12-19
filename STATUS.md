@@ -14,6 +14,7 @@
 | Learned depth weighting comparison | Completed on reused development region; promotion criterion unmet |
 | Capacity-matched residual feature comparison | Completed on reused development region; reference retained |
 | Fresh-initialization cross-scroll development comparison | Completed on two held-out cohort subsets; promotion criterion unmet |
+| Local depth-profile and spatial ranking comparison | Completed on reused development region; reference retained |
 | Independent cross-scroll evaluation | Pending |
 | Community-format interoperability | Pending verification |
 | Public weights and data artifacts | Pending rights review |
