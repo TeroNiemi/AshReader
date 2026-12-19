@@ -18,6 +18,7 @@
 | Pixel-only profile development screen | Completed; selected check signal with adverse secondary evidence, no promotion |
 | Coordinate-free profile transfer and axial patch pooling | Completed on both held-out development subsets; no promotion |
 | CT-only tile-conditioned profile modulation | Completed on both held-out development subsets; transfer effect varied by cohort |
+| Fixed diffusion and latent contrast alignment | Completed; effects insufficient for promotion |
 | Analytical profile transfer diagnostic | Completed on both held-out development subsets; no promotion |
 | Independent cross-scroll evaluation | Pending |
 | Community-format interoperability | Pending verification |

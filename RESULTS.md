@@ -45,6 +45,8 @@ The primary paired patch-pooling gain against the raw pixel MLP was +0.007544 ac
 
 A separate matched comparison evaluated a profile MLP whose hidden features were modulated by CT-only depth statistics from the entire tile, using 3,456 training tiles per model and two seeds in each fold. The capacity-matched control derived modulation from the pixel profile itself. The paired AUC gain was +0.008675 on the PHerc. 1667 holdout and −0.007164 on the Paris 4 holdout, for a mean effect of +0.000755. The result was insufficient for promotion and corroborates the importance of bidirectional transfer evaluation when introducing scan-dependent conditioning.
 
+Fixed CT-guided diffusion of the raw pixel logits also yielded a negligible held-out AUC effect (+0.000839 versus unmodified logits), with essentially no gain from CT-profile similarity weights over uniform neighbor weights (−0.000010). A separate capacity-matched objective regularized latent ink–background contrast means and covariances between the two training cohorts. Across three seeds and 3,456 tiles per model, the paired mean check gain was +0.002954, below the fixed +0.01 criterion, while the mean search AUC was 0.497042. Together, these tests show that weak transfer is not resolved by the tested fixed diffusion or latent-alignment mechanisms.
+
 ### Fresh-initialization cross-scroll development evaluation
 
 To examine transfer across distinct scrolls, models were initialized from scratch and trained on one cohort while excluding the other. Each held-out cohort contained a fixed, uniformly sampled set of 256 tiles selected without using the labels. Two seeds and 3,456 training examples per seed were used for each model and fold. The following reference results are evaluated separately by fold.
