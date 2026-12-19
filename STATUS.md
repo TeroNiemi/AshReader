@@ -12,6 +12,7 @@
 | Distribution package installation on a clean environment | Pending |
 | Reference control and matched depth comparison | Completed on reused development region; reference retained |
 | Learned depth weighting comparison | Completed on reused development region; promotion criterion unmet |
+| Capacity-matched residual feature comparison | Completed on reused development region; reference retained |
 | Independent cross-scroll evaluation | Pending |
 | Community-format interoperability | Pending verification |
 | Public weights and data artifacts | Pending rights review |

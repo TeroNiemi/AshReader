@@ -19,6 +19,8 @@ A completed matched comparison of alternative depth coverages did not meet the p
 
 A subsequent fixed-budget comparison with three fresh seeds and 1,728 training examples per seed examined learned static and input-conditioned depth weights against an ungated 65-channel control. Expanded depth coverage again produced a small paired mean AUC gain of 0.006787 against the matched 48-channel control. Learned depth weighting did not improve the ungated control or meet the predeclared +0.01 promotion criterion. This finding applies to the tested gate design and training budget. It does not establish that all adaptive depth mechanisms are ineffective. The fixed-depth software candidate remains unchanged, and the two training budgets are reported separately.
 
+A capacity-matched residual-feature comparison with three further fixed seeds examined local spatial contrast, axial differences and directional texture residuals, while retaining the original CT channels. None met the +0.01 paired AUC promotion threshold against the duplicate-input control, and none improved the original matched 48-channel reference on the development check split. Additional input channels alone changed performance, so a capacity-matched control is important for interpreting these methods. These findings are scoped to the tested initialization, feature definitions and budget.
+
 ## Software verification
 
 The reference implementation passed the following functional checks on the tested CPU environment.
