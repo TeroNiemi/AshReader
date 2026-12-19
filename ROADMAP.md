@@ -8,7 +8,7 @@
 ## Scientific validation
 
 - Establish a fair comparison against a fixed reference method using a predefined pixel-localization endpoint.
-- Confirm repeatability across seeds and assess performance on distinct scrolls using uncontaminated evaluation data.
+- Extend the completed fresh-initialization development transfer comparison with additional seeds, representative scroll coverage, and a genuinely independent evaluation protocol.
 - Quantify pooled-performance confounding and spatial uncertainty.
 
 ## Researcher distribution

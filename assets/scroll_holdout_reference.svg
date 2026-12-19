@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-labelledby="title desc">
+<title id="title">Fresh reference cross-scroll development evaluation</title><desc id="desc">Within-tile AUC for two fresh reference seeds in two held-out scroll subsets; not independent final validation.</desc>
+<rect width="880" height="320" fill="white"/><g font-family="Arial,sans-serif" font-size="14" fill="#18384a">
+<text x="26" y="32" font-size="21" font-weight="bold">Fresh reference performance by held-out scroll</text>
+<text x="26" y="54" fill="#536773">256 sampled tiles per scroll · 3,456 training examples per seed · two seeds</text>
+<line x1="300.0" x2="300.0" y1="80" y2="245" stroke="#d7e1e6"/>
+<text x="300.0" y="265" text-anchor="middle">0.450</text>
+<line x1="384.9999999999999" x2="384.9999999999999" y1="80" y2="245" stroke="#d7e1e6"/>
+<text x="384.9999999999999" y="265" text-anchor="middle">0.475</text>
+<line x1="470.0" x2="470.0" y1="80" y2="245" stroke="#283f50"/>
+<text x="470.0" y="265" text-anchor="middle">0.500</text>
+<line x1="555.0" x2="555.0" y1="80" y2="245" stroke="#d7e1e6"/>
+<text x="555.0" y="265" text-anchor="middle">0.525</text>
+<line x1="640.0000000000002" x2="640.0000000000002" y1="80" y2="245" stroke="#d7e1e6"/>
+<text x="640.0000000000002" y="265" text-anchor="middle">0.550</text>
+<line x1="724.9999999999998" x2="724.9999999999998" y1="80" y2="245" stroke="#d7e1e6"/>
+<text x="724.9999999999998" y="265" text-anchor="middle">0.575</text>
+<line x1="809.9999999999999" x2="809.9999999999999" y1="80" y2="245" stroke="#d7e1e6"/>
+<text x="809.9999999999999" y="265" text-anchor="middle">0.600</text>
+<text x="26" y="122" font-weight="bold">Train Paris 4 → hold out 1667</text>
+<text x="26" y="142" fill="#536773">81 mixed-class tiles</text>
+<line x1="545.3020300195172" x2="674.4703232297902" y1="125" y2="125" stroke="#627d8e" stroke-width="2"/>
+<circle cx="545.3020300195172" cy="125" r="6" fill="#64798b"/>
+<circle cx="674.4703232297902" cy="125" r="6" fill="#64798b"/>
+<rect x="603.8861766246536" y="119" width="12" height="12" fill="#156e84"/>
+<text x="609.8861766246536" y="110" text-anchor="middle" font-weight="bold">0.5411</text>
+<text x="26" y="209" font-weight="bold">Train 1667 → hold out Paris 4</text>
+<text x="26" y="229" fill="#536773">63 mixed-class tiles</text>
+<line x1="549.0439132504092" x2="565.4522204617817" y1="212" y2="212" stroke="#627d8e" stroke-width="2"/>
+<circle cx="565.4522204617817" cy="212" r="6" fill="#64798b"/>
+<circle cx="549.0439132504092" cy="212" r="6" fill="#64798b"/>
+<rect x="551.2480668560955" y="206" width="12" height="12" fill="#156e84"/>
+<text x="557.2480668560955" y="197" text-anchor="middle" font-weight="bold">0.5257</text>
+<text x="26" y="302" fill="#536773">Circles: individual seeds. Square: mean. AUC axis shown from 0.45 to 0.60. Vertical dark line: chance (0.50).</text>
+</g></svg>

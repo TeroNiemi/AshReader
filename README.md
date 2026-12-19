@@ -6,7 +6,7 @@ AshReader provides a reproducible reference implementation for estimating pixel-
 
 ![AshReader reference architecture](assets/architecture.svg)
 
-The software is at release-candidate stage. The reference method's software components have been tested, and a matched depth comparison on a reused development region is complete. The reference remains the release candidate; see [Results](RESULTS.md) for the measured evidence and scope. Trained weights and datasets are distributed separately after review.
+The software is at release-candidate stage. The reference method's software components have been tested, and matched feature and architecture comparisons on development data are complete, including fresh-initialization transfer between two scroll cohorts. The reference remains the release candidate; see [Results](RESULTS.md) for the measured evidence and scope. Trained weights and datasets are distributed separately after review.
 
 ## Installation
 

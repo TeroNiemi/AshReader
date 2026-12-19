@@ -21,6 +21,19 @@ A subsequent fixed-budget comparison with three fresh seeds and 1,728 training e
 
 A capacity-matched residual-feature comparison with three further fixed seeds examined local spatial contrast, axial differences and directional texture residuals, while retaining the original CT channels. None met the +0.01 paired AUC promotion threshold against the duplicate-input control, and none improved the original matched 48-channel reference on the development check split. Additional input channels alone changed performance, so a capacity-matched control is important for interpreting these methods. These findings are scoped to the tested initialization, feature definitions and budget.
 
+### Fresh-initialization cross-scroll development evaluation
+
+To examine transfer across distinct scrolls, models were initialized from scratch and trained on one cohort while excluding the other. Each held-out cohort contained a fixed, uniformly sampled set of 256 tiles selected without using the labels. Two seeds and 3,456 training examples per seed were used for each model and fold. The following reference results are evaluated separately by fold.
+
+| Training cohort | Held-out cohort | Mixed tiles | Mean within-tile AUC | Seed SD | Pooled AP | Tile-constant AP | AP lift |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Paris 4 | PHerc. 1667 | 81 | 0.541143 | 0.026863 | 0.264969 | 0.269492 | 0.029956 |
+| PHerc. 1667 | Paris 4 | 63 | 0.525661 | 0.003412 | 0.249140 | 0.247981 | 0.029474 |
+
+![Fresh reference cross-scroll evaluation](assets/scroll_holdout_reference.svg)
+
+A matched architectural comparison tested a small learned, depth-shared axial convolution against a duplicate-input control. The mean paired AUC differences were +0.017401 on the Paris 4 holdout and −0.012199 on the PHerc. 1667 holdout. The contrast equally weighted across the four fold/seed pairs was +0.002601. Consequently, the architecture did not meet the predeclared promotion criterion of a +0.01 mean gain with positive gains in every pair. Spatial-block intervals were sensitive to the fold and included zero. These results demonstrate the importance of testing transfer in both directions. The sampled cohorts were used in earlier research, and this cross-scroll development exercise does not constitute a final independent assessment or establish whole-scroll performance.
+
 ## Software verification
 
 The reference implementation passed the following functional checks on the tested CPU environment.
