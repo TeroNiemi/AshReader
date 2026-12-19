@@ -71,6 +71,21 @@ A regularized linear Fisher filter estimated from paired within-tile ink and bac
 
 The prespecified locally standardized spectral-magnitude representation reduced the paired mean held-out AUC by 0.040955 relative to the raw-profile filter. Adding local standardized coefficients to raw depths yielded a mean gain of only 0.000721. Neither approach met the predeclared promotion criterion. The widely varying raw-filter results also show sensitivity to the training tile sample. These findings support retaining raw CT information as a control when investigating more complex profile representations.
 
+### Surface-registered volumetric vision
+
+A four-arm study compared the reference U-Net with a compact all-depth 2D encoder, a 3D encoder and an identically parameterized dual-coordinate 3D encoder. The volumetric encoders process spatial and depth neighborhoods jointly. The dual-coordinate counterpart estimates a bounded local axial landmark from CT-gradient energy and supplies both the raw and locally depth-registered volumes to shared 3D kernels. All compact models use the same multiscale 2D segmentation decoder. The registration receives neither labels nor masks. Its physical interpretation and external novelty have not been independently established.
+
+The study used two fresh seeds, 864 training tiles per model in each single-training-cohort fold and the same fixed held-out subsets. All architectures used a matched full-mask objective comprising binary cross-entropy, soft Dice and a within-tile balanced logistic term. Results below report the two transfer directions separately.
+
+| Model | Parameters | PHerc. 1667 holdout AUC | Paris 4 holdout AUC |
+|---|---:|---:|---:|
+| Reference U-Net | 275,737 | 0.555603 | 0.556979 |
+| Compact 2D encoder | 55,217 | 0.530671 | 0.551812 |
+| Raw 3D encoder | 57,553 | 0.549095 | 0.563471 |
+| Surface-registered 3D encoder | 57,553 | 0.572604 | 0.554618 |
+
+The primary surface-registration contrast yielded +0.023509 AUC on PHerc. 1667 but −0.008853 on Paris 4, for a paired mean gain of +0.007328 across folds and seeds. Mean within-fold pooled AP and AP-lift changes were +0.001799 and +0.009604. The predeclared transfer criterion was unmet. The raw 3D encoder improved the compact 2D encoder in all four fold/seed comparisons (mean +0.015042), but its average AUC was essentially tied with the original reference U-Net (mean difference −0.000008). Its substantially lower parameter count merits further study. Neither volumetric candidate qualifies for release promotion under the prespecified rules, and the evaluation remains exploratory.
+
 ## Software verification
 
 The reference implementation passed the following functional checks on the tested CPU environment.
