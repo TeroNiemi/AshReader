@@ -34,6 +34,15 @@ A separate fresh-initialization comparison used a balanced sampled-pixel objecti
 
 The paired check AUC gain was +0.018627, positive in both seeds. However, pooled AP declined by 0.050619, search-region AUC fell below 0.50, and the exploratory spatial intervals did not consistently exclude zero. The primary local-relative profile alternatives did not meet their fixed promotion criterion. This selected descriptive maximum is a development finding requiring further controlled evaluation; it does not establish a generalizable improvement. The fixed-depth software candidate remains unchanged.
 
+The raw pixel MLP was also tested in a separate two-direction, fresh-initialization transfer comparison against the same sampled-pixel U-Net control and a learned axial patch-pooling MLP. Patch pooling applies shared filters to depth windows and aggregates their responses across depth positions; it retains the raw CT profile and has 10,899 parameters. Both folds used the fixed 256-tile subsets, two new seeds, and 1,728 training tiles per model.
+
+| Held-out cohort | U-Net AUC | Raw pixel MLP AUC | Axial patch-pooling MLP AUC | Patch-pooling pooled AP | Patch-pooling AP lift |
+|---|---:|---:|---:|---:|---:|
+| PHerc. 1667 | 0.520200 | 0.553146 | 0.555255 | 0.275684 | 0.030333 |
+| Paris 4 | 0.569639 | 0.556299 | 0.569278 | 0.302355 | 0.057642 |
+
+The primary paired patch-pooling gain against the raw pixel MLP was +0.007544 across both folds and seeds, with mean pooled AP change +0.005557 and AP-lift change +0.003270. One paired AUC difference was negative, and the mean gain fell below the prespecified +0.01 criterion. The separate raw MLP versus U-Net comparison also fell short of its transfer criterion. These results identify a low-capacity profile architecture for further research, with incomplete evidence for consistent transfer.
+
 ### Fresh-initialization cross-scroll development evaluation
 
 To examine transfer across distinct scrolls, models were initialized from scratch and trained on one cohort while excluding the other. Each held-out cohort contained a fixed, uniformly sampled set of 256 tiles selected without using the labels. Two seeds and 3,456 training examples per seed were used for each model and fold. The following reference results are evaluated separately by fold.
