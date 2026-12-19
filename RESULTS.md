@@ -47,6 +47,17 @@ To examine transfer across distinct scrolls, models were initialized from scratc
 
 A matched architectural comparison tested a small learned, depth-shared axial convolution against a duplicate-input control. The mean paired AUC differences were +0.017401 on the Paris 4 holdout and −0.012199 on the PHerc. 1667 holdout. The contrast equally weighted across the four fold/seed pairs was +0.002601. Consequently, the architecture did not meet the predeclared promotion criterion of a +0.01 mean gain with positive gains in every pair. Spatial-block intervals were sensitive to the fold and included zero. These results demonstrate the importance of testing transfer in both directions. The sampled cohorts were used in earlier research, and this cross-scroll development exercise does not constitute a final independent assessment or establish whole-scroll performance.
 
+### Analytical depth-profile transfer diagnostic
+
+A regularized linear Fisher filter estimated from paired within-tile ink and background profiles provides a low-capacity comparison for the neural approaches. The filter was fitted using 256 mixed-class training tiles and 16,384 matched positive–negative pairs per seed and training cohort. All representations used matched data and 130 coefficients. The same fixed held-out tile subsets were scored with the same localization metrics, using two seeds. This analytical fit has a different training budget from the neural comparisons.
+
+| Training cohort | Held-out cohort | Raw-profile AUC (mean) | Seed SD | Pooled AP | Tile-constant AP | AP lift |
+|---|---|---:|---:|---:|---:|---:|
+| Paris 4 | PHerc. 1667 | 0.564607 | 0.015116 | 0.271822 | 0.268408 | 0.044086 |
+| PHerc. 1667 | Paris 4 | 0.533503 | 0.057820 | 0.276546 | 0.284651 | 0.037517 |
+
+The prespecified locally standardized spectral-magnitude representation reduced the paired mean held-out AUC by 0.040955 relative to the raw-profile filter. Adding local standardized coefficients to raw depths yielded a mean gain of only 0.000721. Neither approach met the predeclared promotion criterion. The widely varying raw-filter results also show sensitivity to the training tile sample. These findings support retaining raw CT information as a control when investigating more complex profile representations.
+
 ## Software verification
 
 The reference implementation passed the following functional checks on the tested CPU environment.
