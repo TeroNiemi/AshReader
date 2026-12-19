@@ -23,6 +23,17 @@ A capacity-matched residual-feature comparison with three further fixed seeds ex
 
 A fresh-initialization factorial comparison also tested locally standardized depth profiles transformed into axial cosine coefficients, with and without explicit ranking of nearby oppositely labeled pixels. With 3,456 training examples per seed and two fixed seeds, the combined method did not surpass its capacity-matched ranking control on the reused development check region. The tested objective and representation are therefore excluded from the reference release. This result is specific to the tested sampling, feature definitions and optimization budget.
 
+### Coordinate-free pixel-profile development screen
+
+A separate fresh-initialization comparison used a balanced sampled-pixel objective, with 1,728 training tiles per seed and two fixed seeds. A small per-pixel MLP using duplicated raw 65-depth profiles achieved the descriptive check result below. The matched U-Net used the same training tile and sampled-pixel stream. The representation, input depth coverage and architecture differ, so this contrast does not isolate a single causal change.
+
+| Model | Parameters | Check AUC (mean) | Check pooled AP | Check AP lift | Search AUC (mean) |
+|---|---:|---:|---:|---:|---:|
+| Matched U-Net control | 275,737 | 0.548584 | 0.539346 | 0.058064 | 0.503709 |
+| Raw-profile pixel MLP control | 10,689 | 0.567211 | 0.488727 | 0.060080 | 0.485875 |
+
+The paired check AUC gain was +0.018627, positive in both seeds. However, pooled AP declined by 0.050619, search-region AUC fell below 0.50, and the exploratory spatial intervals did not consistently exclude zero. The primary local-relative profile alternatives did not meet their fixed promotion criterion. This selected descriptive maximum is a development finding requiring further controlled evaluation; it does not establish a generalizable improvement. The fixed-depth software candidate remains unchanged.
+
 ### Fresh-initialization cross-scroll development evaluation
 
 To examine transfer across distinct scrolls, models were initialized from scratch and trained on one cohort while excluding the other. Each held-out cohort contained a fixed, uniformly sampled set of 256 tiles selected without using the labels. Two seeds and 3,456 training examples per seed were used for each model and fold. The following reference results are evaluated separately by fold.
