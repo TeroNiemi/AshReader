@@ -86,6 +86,8 @@ The study used two fresh seeds, 864 training tiles per model in each single-trai
 
 The primary surface-registration contrast yielded +0.023509 AUC on PHerc. 1667 but −0.008853 on Paris 4, for a paired mean gain of +0.007328 across folds and seeds. Mean within-fold pooled AP and AP-lift changes were +0.001799 and +0.009604. The predeclared transfer criterion was unmet. The raw 3D encoder improved the compact 2D encoder in all four fold/seed comparisons (mean +0.015042), but its average AUC was essentially tied with the original reference U-Net (mean difference −0.000008). Its substantially lower parameter count merits further study. Neither volumetric candidate qualifies for release promotion under the prespecified rules, and the evaluation remains exploratory.
 
+A volumetric patch architecture also compared independent tokenwise MLP mixing with axial attention and axial-plus-spatial self-attention. Two learned depth queries decomposed patch representations into their common and differential components, and a common convolutional skip decoder preserved pixel resolution. The three patch models had approximately 98,100 parameters and identical raw-depth input; fresh fits used 864 training tiles, two seeds and both held-out directions. Full self-attention achieved a paired mean AUC gain of +0.001683 against the matched tokenwise MLP, with inconsistent seed effects, and −0.004877 against the original reference U-Net. Axial-only attention yielded −0.003862 versus the matched MLP. Neither tested attention configuration met the promotion criterion.
+
 ## Software verification
 
 The reference implementation passed the following functional checks on the tested CPU environment.

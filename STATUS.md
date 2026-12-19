@@ -20,6 +20,7 @@
 | CT-only tile-conditioned profile modulation | Completed on both held-out development subsets; transfer effect varied by cohort |
 | Fixed diffusion and latent contrast alignment | Completed; effects insufficient for promotion |
 | Surface-registered 3D encoder development comparison | Completed on both held-out cohort subsets; promising directional gain with inconsistent transfer |
+| Volumetric patch transformer comparison | Completed on both held-out cohort subsets; attention effects insufficient for promotion |
 | Analytical profile transfer diagnostic | Completed on both held-out development subsets; no promotion |
 | Independent cross-scroll evaluation | Pending |
 | Community-format interoperability | Pending verification |
