@@ -43,6 +43,8 @@ The raw pixel MLP was also tested in a separate two-direction, fresh-initializat
 
 The primary paired patch-pooling gain against the raw pixel MLP was +0.007544 across both folds and seeds, with mean pooled AP change +0.005557 and AP-lift change +0.003270. One paired AUC difference was negative, and the mean gain fell below the prespecified +0.01 criterion. The separate raw MLP versus U-Net comparison also fell short of its transfer criterion. These results identify a low-capacity profile architecture for further research, with incomplete evidence for consistent transfer.
 
+A separate matched comparison evaluated a profile MLP whose hidden features were modulated by CT-only depth statistics from the entire tile, using 3,456 training tiles per model and two seeds in each fold. The capacity-matched control derived modulation from the pixel profile itself. The paired AUC gain was +0.008675 on the PHerc. 1667 holdout and −0.007164 on the Paris 4 holdout, for a mean effect of +0.000755. The result was insufficient for promotion and corroborates the importance of bidirectional transfer evaluation when introducing scan-dependent conditioning.
+
 ### Fresh-initialization cross-scroll development evaluation
 
 To examine transfer across distinct scrolls, models were initialized from scratch and trained on one cohort while excluding the other. Each held-out cohort contained a fixed, uniformly sampled set of 256 tiles selected without using the labels. Two seeds and 3,456 training examples per seed were used for each model and fold. The following reference results are evaluated separately by fold.
