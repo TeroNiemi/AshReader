@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="515" viewBox="0 0 1100 515" role="img" aria-labelledby="title desc">
+<title id="title">CPU inference and local data streaming benchmarks</title>
+<desc id="desc">The selected channels-last batch-eight path reached 59.9 tiles per second versus 54.1 for the reference; decoded chunk reads fell from 49 to 9 with local caching; measured process peak memory was similar for two synthetic arrays with different heights.</desc>
+<rect width="1100" height="515" rx="8" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#18384a" font-size="14">
+<text x="26" y="35" font-size="25" fill="#18384a" font-weight="bold" text-anchor="start">CPU segment inference</text>
+<text x="26" y="59" font-size="14" fill="#536773" font-weight="normal" text-anchor="start">Measured on one Windows CPU · PyTorch 2.9.1+cpu · 8 threads</text>
+<line x1="550" y1="85" x2="550" y2="340" stroke="#d7e1e6"/>
+<text x="26" y="101" font-size="18" fill="#18384a" font-weight="bold" text-anchor="start">A   Reference-model throughput</text>
+<text x="26" y="123" font-size="13" fill="#536773" font-weight="normal" text-anchor="start">64 real training-cohort tiles · median of 3 warmed passes</text>
+<text x="26" y="170" font-size="13" fill="#18384a" font-weight="normal" text-anchor="start">Contiguous · batch 1</text>
+<rect x="225" y="154" width="210.78" height="24" rx="3" fill="#8ca0af"/>
+<text x="443.7799021153361" y="171" font-size="14" fill="#18384a" font-weight="normal" text-anchor="start">50.2</text>
+<text x="26" y="213" font-size="13" fill="#18384a" font-weight="normal" text-anchor="start">Contiguous · batch 8</text>
+<rect x="225" y="197" width="227.38" height="24" rx="3" fill="#8ca0af"/>
+<text x="460.37557995623695" y="214" font-size="14" fill="#18384a" font-weight="normal" text-anchor="start">54.1</text>
+<text x="26" y="256" font-size="13" fill="#18384a" font-weight="normal" text-anchor="start">Channels-last · batch 4</text>
+<rect x="225" y="240" width="205.75" height="24" rx="3" fill="#8ca0af"/>
+<text x="438.7465438321431" y="257" font-size="14" fill="#18384a" font-weight="normal" text-anchor="start">49.0</text>
+<text x="26" y="299" font-size="13" fill="#18384a" font-weight="normal" text-anchor="start">Channels-last · batch 8</text>
+<rect x="225" y="283" width="251.65" height="24" rx="3" fill="#147d80"/>
+<text x="484.653536005643" y="300" font-size="14" fill="#18384a" font-weight="bold" text-anchor="start">59.9</text>
+<line x1="225.0" y1="321" x2="225.0" y2="327" stroke="#d7e1e6"/>
+<text x="225.0" y="344" font-size="12" fill="#18384a" font-weight="normal" text-anchor="middle">0</text>
+<line x1="309.0" y1="321" x2="309.0" y2="327" stroke="#d7e1e6"/>
+<text x="309.0" y="344" font-size="12" fill="#18384a" font-weight="normal" text-anchor="middle">20</text>
+<line x1="393.0" y1="321" x2="393.0" y2="327" stroke="#d7e1e6"/>
+<text x="393.0" y="344" font-size="12" fill="#18384a" font-weight="normal" text-anchor="middle">40</text>
+<line x1="477.0" y1="321" x2="477.0" y2="327" stroke="#d7e1e6"/>
+<text x="477.0" y="344" font-size="12" fill="#18384a" font-weight="normal" text-anchor="middle">60</text>
+<text x="395" y="366" font-size="13" fill="#536773" font-weight="normal" text-anchor="middle">tiles / second</text>
+<text x="575" y="101" font-size="18" fill="#18384a" font-weight="bold" text-anchor="start">B   Decoded Zarr chunks</text>
+<text x="575" y="123" font-size="13" fill="#536773" font-weight="normal" text-anchor="start">25 overlapping windows · real 384 × 384 CT mosaics</text>
+<text x="575" y="152" font-size="14" fill="#18384a" font-weight="bold" text-anchor="start">Paris 4</text>
+<text x="575" y="174" font-size="12" fill="#18384a" font-weight="normal" text-anchor="start">No cache</text>
+<rect x="700" y="157" width="328.30" height="22" rx="3" fill="#8ca0af"/>
+<text x="1035.3" y="173" font-size="14" fill="#18384a" font-weight="bold" text-anchor="start">49</text>
+<text x="575" y="201" font-size="12" fill="#18384a" font-weight="normal" text-anchor="start">128 MiB cache</text>
+<rect x="700" y="184" width="60.30" height="22" rx="3" fill="#147d80"/>
+<text x="767.3" y="200" font-size="14" fill="#18384a" font-weight="bold" text-anchor="start">9</text>
+<text x="575" y="234" font-size="14" fill="#18384a" font-weight="bold" text-anchor="start">PHerc. 1667</text>
+<text x="575" y="256" font-size="12" fill="#18384a" font-weight="normal" text-anchor="start">No cache</text>
+<rect x="700" y="239" width="328.30" height="22" rx="3" fill="#8ca0af"/>
+<text x="1035.3" y="255" font-size="14" fill="#18384a" font-weight="bold" text-anchor="start">49</text>
+<text x="575" y="283" font-size="12" fill="#18384a" font-weight="normal" text-anchor="start">128 MiB cache</text>
+<rect x="700" y="266" width="60.30" height="22" rx="3" fill="#147d80"/>
+<text x="767.3" y="282" font-size="14" fill="#18384a" font-weight="bold" text-anchor="start">9</text>
+<text x="575" y="332" font-size="14" fill="#147d80" font-weight="bold" text-anchor="start">81.6% fewer decoded chunk reads on both mosaics</text>
+<text x="575" y="355" font-size="13" fill="#536773" font-weight="normal" text-anchor="start">Local reconstructed Zarr v2, not remote storage.</text>
+<rect x="26" y="390" width="1048.00" height="101" rx="3" fill="#edf4f5"/>
+<text x="44" y="415" font-size="17" fill="#18384a" font-weight="bold" text-anchor="start">C   Streaming memory scaling (synthetic sparse input)</text>
+<text x="44" y="441" font-size="14" fill="#18384a" font-weight="normal" text-anchor="start">512 × 2048 → 430.1 MiB peak</text>
+<text x="420" y="441" font-size="14" fill="#18384a" font-weight="normal" text-anchor="start">4096 × 2048 → 430.1 MiB peak</text>
+<text x="44" y="468" font-size="13" fill="#536773" font-weight="normal" text-anchor="start">8× larger logical surface area; separate processes; synthetic functional test only.</text>
+</g></svg>

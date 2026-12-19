@@ -7,7 +7,7 @@
 | Architecture | 2.5D convolutional encoder–decoder with depth channels |
 | Trainable parameters | 275,737 |
 | Input | Pre-aligned CT tile with 65 depths, selecting central 48 |
-| Output | 128 × 128 probability map |
+| Output | 128 × 128 probability map; segment-level streaming assembles larger maps |
 | Runtime | CPU, Python and PyTorch |
 | Weights | Separate trusted compatible checkpoint required |
 
@@ -22,3 +22,5 @@ Matched depth-coverage, learned depth-weighting, residual-feature and local prof
 ## Limitations
 
 The model depends on the quality of surface alignment, depth sampling and annotation. Probability maps are uncalibrated unless calibration is evaluated separately, and false positives can arise from papyrus structure and acquisition artifacts. Review [Limitations](LIMITATIONS.md) before interpreting results.
+
+The CPU inference engine's measured numerical parity and throughput are reported separately in [CPU benchmarks](benchmarks/CPU_INFERENCE.md). These engineering findings retain the reference model's scientific performance and limitations.

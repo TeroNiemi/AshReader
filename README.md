@@ -1,45 +1,63 @@
 # AshReader
 
-**CT-based ink localization for carbonized Herculaneum papyri**
+**CPU-first ink localization for surface-aligned Herculaneum papyrus CT**
 
-AshReader provides a reproducible reference implementation for estimating pixel-level ink probabilities from surface-aligned volumetric CT tiles. It implements a compact two-dimensional encoder–decoder with CT depth represented as input channels, masked supervision, and localization-focused evaluation.
+AshReader provides a reproducible 2.5D reference ink detector and a streaming CPU inference engine for flattened CT surface volumes. The engine reads local NumPy or Zarr v2 arrays in overlapping windows, batches model predictions, blends them into a probability map, and writes rows incrementally to NPY or TIFF. It supports a region of interest and a configurable, byte-bounded decoded Zarr chunk cache.
 
-![AshReader reference architecture](assets/architecture.svg)
+The software is a release candidate for researcher review. A compatible trained checkpoint is required for scientific predictions. The model's ability to generalize across scrolls remains limited and is documented in [Results](RESULTS.md).
 
-The software is at release-candidate stage. The reference method's software components have been tested, and matched feature and architecture comparisons on development data are complete, including fresh-initialization transfer between two scroll cohorts. The reference remains the release candidate; see [Results](RESULTS.md) for the measured evidence and scope. Trained weights and datasets are distributed separately after review.
+## Measured CPU performance
 
-## Installation
+![CPU throughput, Zarr chunk caching, and synthetic memory scaling benchmarks](assets/cpu_inference_benchmarks.svg)
 
-Python 3.12 is the tested runtime. On an appropriately configured machine with dependencies available, install the package in an isolated environment:
+| Benchmark | Reference | CPU segment workflow |
+|---|---:|---:|
+| Matched RAW48 inference on 64 real CT tiles | 54.1 tiles/s | 59.9 tiles/s |
+| Decoded Zarr chunks per 25-window real mosaic | 49, cache disabled | 9, cache enabled |
+| Probability parity on 316 development tiles | Same frozen checkpoint | Maximum absolute error 0.00000349 |
+
+On the tested Windows CPU, channels-last batching increased throughput by 10.7% relative to the contiguous batch-eight reference. Local chunk caching reduced decoding operations by 81.6% on both tested CT mosaics. The synthetic scaling experiment measured approximately 430 MiB peak process working set for surfaces differing eightfold in logical area. See [CPU benchmarks](benchmarks/CPU_INFERENCE.md) for controlled comparisons, exact conditions and limitations.
+
+## Quick start
+
+Python 3.12 is the tested runtime. With the appropriate CPU PyTorch environment available, install the package:
 
 ```bash
 python -m pip install .
 ```
 
-See [Reproducibility](REPRODUCIBILITY.md) for versions and source-tree execution. CPU execution is supported.
-
-## Quick start
-
-AshReader uses an explicit input contract. A volume is a `uint8` NumPy array with 65 depth layers of size 128 × 128. For inference, provide a trusted compatible trained checkpoint.
+For compressed local Zarr v2 arrays, use the optional codec dependency:
 
 ```bash
-python -m ashreader predict --volume volume.npy --checkpoint checkpoint.pt --output prediction.npy
+python -m pip install '.[zarr]'
 ```
 
-The output is a floating-point 128 × 128 array of ink probabilities. It requires scientific interpretation and validation before use as evidence of readable ink.
+Infer on a pre-aligned 65-depth NumPy surface volume or explicit Zarr v2 array directory. Supply a trusted compatible checkpoint. The output is a floating-point probability array or display TIFF, with a SHA-256 completion receipt.
 
-For a complete runnable software demonstration without obtaining research data, follow [the synthetic example](examples/README.md).
+```bash
+python -m ashreader predict-segment --volume surface.zarr/0 --checkpoint checkpoint.pt --output ink.tif
+```
+
+To limit processing to an explicit area, set `--roi Y0 Y1 X0 X1` (half-open bounds, in surface pixels). The default uses eight CPU threads, eight windows per batch, stride 64 and channels-last layout. The [segment inference guide](docs/CPU_INFERENCE.md) covers supported formats, memory limits, model adapters, TIFF/NPY output, benchmarking and interruption.
+
+The [synthetic example](examples/README.md) runs end-to-end without research data or pretrained weights. Its outputs verify functionality and carry no scientific performance interpretation.
+
+## Model and scientific evaluation
+
+![AshReader reference architecture](assets/architecture.svg)
+
+The reference encoder–decoder takes the central 48 CT depths, using masked supervision for training. The streaming engine also has a Python adapter for independently instantiated models with explicit 4D or 5D tensor input and a 2D prediction. Model accuracy must be established separately from engineering throughput.
 
 ## Documentation
 
 | Topic | Document |
 |---|---|
-| Scientific method and evaluation | [Methodology](METHODOLOGY.md), [Results](RESULTS.md) |
-| Data contract and model | [Data](DATA.md), [Model card](MODEL_CARD.md) |
-| Running and reproducing workflows | [Reproducibility](REPRODUCIBILITY.md) |
-| Scientific scope | [Limitations](LIMITATIONS.md), [References](REFERENCES.md) |
-| Software maturity | [Status](STATUS.md), [Roadmap](ROADMAP.md), [Changelog](CHANGELOG.md) |
+| CPU inference and compatible surface-volume formats | [Inference guide](docs/CPU_INFERENCE.md), [Data contract](DATA.md) |
+| Measured engineering and scientific evidence | [CPU benchmarks](benchmarks/CPU_INFERENCE.md), [Results](RESULTS.md) |
+| Training, inference and replication | [Methodology](METHODOLOGY.md), [Reproducibility](REPRODUCIBILITY.md), [Examples](examples/README.md) |
+| Scope of model and software | [Model card](MODEL_CARD.md), [Limitations](LIMITATIONS.md), [Status](STATUS.md) |
+| Community resources and development | [References](REFERENCES.md), [Roadmap](ROADMAP.md), [Changelog](CHANGELOG.md) |
 
 ## Publication and citation
 
-This candidate is prepared for researcher review. Licensing, authorship metadata, data rights, model-weight distribution and any external release require approval by the project owner. The [citation metadata](CITATION.cff) is provisional.
+Software licensing and citation metadata remain pending owner approval. Dataset and model-weight distribution require separate provenance and rights review. Scientific predictions need evaluation and human interpretation before use as evidence of readable ink. See [citation information](CITATION.cff).

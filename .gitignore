@@ -12,6 +12,10 @@ runs/
 results/
 checkpoints/
 demo_data/
+ashreader-test-artifacts/
+*.zarr/
+*.tif
+*.tiff
 *.npy
 *.npz
 *.pt

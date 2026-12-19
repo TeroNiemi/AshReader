@@ -30,6 +30,23 @@ def main():
     with (args.output / "manifest.json").open("x", encoding="utf-8") as handle:
         json.dump({"cohorts": cohorts}, handle, indent=2)
 
+    # A wider synthetic surface exercises overlap, non-aligned edges and ROI.
+    surface = rng.integers(0, 256, (65, 193, 259), dtype=np.uint8)
+    save_array(args.output / "surface.npy", surface)
+    zarr = args.output / "surface.zarr"
+    zarr.mkdir(exist_ok=False)
+    with (zarr / ".zarray").open("x", encoding="utf-8") as handle:
+        json.dump({"zarr_format": 2, "shape": list(surface.shape), "chunks": [65, 128, 128],
+                   "dtype": "|u1", "compressor": None, "fill_value": 0,
+                   "order": "C", "filters": None, "dimension_separator": "."}, handle)
+    for iy, y in enumerate(range(0, surface.shape[1], 128)):
+        for ix, x in enumerate(range(0, surface.shape[2], 128)):
+            patch = surface[:, y:y + 128, x:x + 128]
+            chunk = np.zeros((65, 128, 128), dtype=np.uint8)
+            chunk[:, :patch.shape[1], :patch.shape[2]] = patch
+            with (zarr / f"0.{iy}.{ix}").open("xb") as handle:
+                handle.write(chunk.tobytes())
+
 
 if __name__ == "__main__":
     main()

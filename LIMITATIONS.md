@@ -7,3 +7,6 @@
 - The fresh-initialization transfer comparison excluded each evaluation cohort from the corresponding model's training. It uses two seeds and 256 sampled tiles per previously used cohort; this cannot establish whole-scroll or future-scroll performance.
 - Ink probability maps may include false positives and false negatives. The software does not generate or complete letters or text. Any transcription needs independent human and physical evidence.
 - Threshold calibration, stitched full-surface inference, external pipeline compatibility and independent scientific performance require further verification.
+- Segment inference supports local depth-first uint8 NumPy arrays and unfiltered Zarr v2 arrays with documented compressors. Raw scroll-space unwrapping, Zarr v3, remote streaming, and physical coordinate reconstruction from meshes require additional integration.
+- The ring-buffer estimate excludes model activations, the bounded decoder cache and runtime allocations. Memory and throughput figures apply to the explicitly tested data shapes, model and CPU. Inference produces an immutable completion receipt; resuming a partial inference file remains outside the verified scope.
+- The configurable model adapter has synthetic 5D-input tests. Direct compatibility or scientific performance of separately released community checkpoints requires their own validation.

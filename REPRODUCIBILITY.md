@@ -2,7 +2,7 @@
 
 ## Runtime
 
-The functional tests ran from the source tree on Windows with Python 3.12.0, PyTorch 2.9.1+cpu, NumPy 2.3.5 and scikit-learn 1.8.0. Use the dependency versions in `requirements.txt`; choose the CPU PyTorch distribution appropriate for your platform. The project requires no network connection during computation after dependencies are available. Clean-environment package installation remains to be verified.
+The functional tests ran from the source tree on Windows with Python 3.12.0, PyTorch 2.9.1+cpu, NumPy 2.3.5, scikit-learn 1.8.0, NumCodecs 0.17.1 and Pillow 13.0.0 (TIFF verification). Use the dependency versions in `requirements.txt`; choose the CPU PyTorch distribution appropriate for your platform. Compressed Zarr reads use the optional NumCodecs dependency. Execution is local after dependencies and data are available. Clean-environment package installation remains to be verified.
 
 Install from source with `python -m pip install .`. Alternatively, run directly without installing the project when the dependencies are already available:
 
@@ -11,7 +11,7 @@ PYTHONPATH=src python -B -m ashreader --help
 PYTHONPATH=src python -B -m unittest discover -s tests
 ```
 
-In Windows PowerShell, set `$env:PYTHONPATH = "src"` for the current shell before the corresponding `python` commands. Use an isolated environment appropriate to your machine.
+In Windows PowerShell, set `$env:PYTHONPATH = "src"` for the current shell before the corresponding `python` commands. Use an isolated environment appropriate to your machine. The tests preserve uniquely named generated fixtures in `ashreader-test-artifacts/`; set `ASHREADER_TEST_OUTPUT` to an explicit writable base directory if desired.
 
 ## Reference training and inference
 
@@ -40,3 +40,7 @@ python -B -m ashreader evaluate --manifest evaluation.json --checkpoint checkpoi
 Record software versions, input hashes, coherent split definitions, preprocessing, seeds, training budgets, checkpoint hashes and complete metrics. For fair comparative results, evaluate identical eligible tiles and use the exact same configuration of the evaluation code. Pooled evaluation retains masked labels and predicted probabilities in memory; plan resource use accordingly.
 
 The [synthetic workflow](examples/README.md) provides a small functional test without research data.
+
+## Segment inference and CPU timing
+
+The [CPU inference guide](docs/CPU_INFERENCE.md) specifies supported input formats, model adapter geometry, reproducible CLI commands, memory controls and output receipts. The [CPU benchmark](benchmarks/CPU_INFERENCE.md) reports paired timing and prediction parity for the frozen reference. A local run can use `benchmark-cpu` with an explicit training-cohort manifest, the same checkpoint and fixed sample seed. The source example covers NPY and Zarr input with NPY and TIFF output, including edge windows.

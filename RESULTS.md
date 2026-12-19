@@ -103,7 +103,21 @@ The confidence-gated variant's paired mean check AUC changes were −0.002375 ag
 
 The reference encoder–decoder remains the release candidate. The strongest observed profile and volumetric scores were obtained on reused development regions or previously used held-out cohort subsets, and their advantages were inconsistent across scrolls, seeds or secondary metrics. Consequently, the current evidence supports software reproducibility and a bounded set of comparative development findings, with independent localization performance and the reliability of the CT-derived surface landmark still open scientific questions.
 
+### Compact CPU detectors
+
+A controlled efficiency study trained compact 71,773-parameter encoder–decoders from two seeds with 3,456 samples per fit, comparing masked supervision with identical-budget distillation from the frozen 275,737-parameter RAW48 reference. Evaluation used both fixed PHerc. 139 development regions. The frozen teacher has a different training history and serves as reference context.
+
+| Model | Check mean AUC | Search mean AUC | Check pooled AP | Teacher-relative CPU throughput |
+|---|---:|---:|---:|---:|
+| Frozen reference | 0.536632 | 0.536089 | 0.618549 | 1.00× |
+| Compact supervised | 0.523775 | 0.528862 | 0.516146 | 1.40× |
+| Compact distilled | 0.546672 | 0.539050 | 0.566431 | 1.40–1.44× |
+
+Distillation improved mean check AUC relative to matched supervised students by 0.022897 and to the teacher by 0.010040. The paired 4×4 spatial-block intervals include zero for both check contrasts (7 blocks). Both distilled seeds had lower check pooled AP than the teacher, one had lower search AUC beyond the predeclared tolerance, and neither met the required 1.5× throughput improvement. The speed comparison used the same 64 timing tiles and three warmed passes at eight threads in a separate session from the streaming benchmark. The eligibility criteria were unmet and the compact detector is not selected for release. These are exploratory development findings with limited spatial and seed replication.
+
 ## Software verification
+
+The CPU segment engine is evaluated separately from scientific model selection. [CPU inference benchmarks](benchmarks/CPU_INFERENCE.md) report matched throughput, numerical probability parity, real-mosaic Zarr cache measurements and synthetic memory scaling using the frozen reference checkpoint. The engine retains the existing model's localization performance and supports larger surface inputs with streamed output.
 
 The reference implementation passed the following functional checks on the tested CPU environment.
 
