@@ -17,6 +17,8 @@ The retrained reference's AUC seed SD was 0.000841. Tile-constant pooled AP exce
 
 A completed matched comparison of alternative depth coverages did not meet the predeclared promotion criterion of at least +0.01 paired mean within-tile AUC, consistent gains across seeds and no material deterioration in secondary metrics. The fixed 48-channel reference remains the release candidate. This is a development result without independent cross-scroll validation or evidence of recovered readable text. Exact trained weights, cohort manifests and benchmark configuration are pending separate provenance and distribution review; the included from-scratch software recipe does not reproduce this initialized comparison on its own.
 
+A subsequent fixed-budget comparison with three fresh seeds and 1,728 training examples per seed examined learned static and input-conditioned depth weights against an ungated 65-channel control. Expanded depth coverage again produced a small paired mean AUC gain of 0.006787 against the matched 48-channel control. Learned depth weighting did not improve the ungated control or meet the predeclared +0.01 promotion criterion. This finding applies to the tested gate design and training budget. It does not establish that all adaptive depth mechanisms are ineffective. The fixed-depth software candidate remains unchanged, and the two training budgets are reported separately.
+
 ## Software verification
 
 The reference implementation passed the following functional checks on the tested CPU environment.

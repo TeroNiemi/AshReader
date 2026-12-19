@@ -17,7 +17,7 @@ Research into the localization of carbon ink in volumetric scans of carbonized p
 
 ## Evaluation status
 
-A matched depth comparison was completed on a previously used development region. No alternative met the predefined promotion criterion, so the fixed-depth reference remains the software candidate. See [Results](RESULTS.md) for verified reference metrics and scope. Independent cross-scroll validation remains pending. A model weight artifact must identify training data provenance, configuration, evaluation protocol and applicable distribution conditions before release.
+Matched depth-coverage and learned depth-weighting comparisons were completed on a previously used development region. No alternative met the predefined promotion criterion, so the fixed-depth reference remains the software candidate. See [Results](RESULTS.md) for verified reference metrics and scope. Independent cross-scroll validation remains pending. A model weight artifact must identify training data provenance, configuration, evaluation protocol and applicable distribution conditions before release.
 
 ## Limitations
 
