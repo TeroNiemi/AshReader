@@ -88,6 +88,21 @@ The primary surface-registration contrast yielded +0.023509 AUC on PHerc. 1667 b
 
 A volumetric patch architecture also compared independent tokenwise MLP mixing with axial attention and axial-plus-spatial self-attention. Two learned depth queries decomposed patch representations into their common and differential components, and a common convolutional skip decoder preserved pixel resolution. The three patch models had approximately 98,100 parameters and identical raw-depth input; fresh fits used 864 training tiles, two seeds and both held-out directions. Full self-attention achieved a paired mean AUC gain of +0.001683 against the matched tokenwise MLP, with inconsistent seed effects, and −0.004877 against the original reference U-Net. Axial-only attention yielded −0.003862 versus the matched MLP. Neither tested attention configuration met the promotion criterion.
 
+The larger-budget volumetric comparison used both training cohorts and evaluated the two fixed regions of PHerc. 139. Each model used 3,456 training tiles per seed and two fresh seeds, with a matched full-mask objective. A fourth, confidence-gated registration variant retained both raw and registered volumes but attenuated the estimated displacement according to the concentration of local axial-gradient energy. It had the same 57,553 parameters as the raw and fully registered 3D encoders. Confidence is a deterministic CT-only statistic of gradient concentration; physical boundary accuracy has yet to be verified.
+
+| Model | Check AUC (mean) | Search AUC (mean) | Check pooled AP | Check AP lift |
+|---|---:|---:|---:|---:|
+| Reference U-Net | 0.530455 | 0.496576 | 0.527674 | 0.055669 |
+| Raw 3D encoder | 0.531356 | 0.522334 | 0.526943 | 0.053953 |
+| Surface-registered 3D encoder | 0.531973 | 0.503662 | 0.531596 | 0.054389 |
+| Confidence-gated 3D encoder | 0.528982 | 0.518622 | 0.534984 | 0.057147 |
+
+The confidence-gated variant's paired mean check AUC changes were −0.002375 against the raw 3D encoder and −0.002991 against the fully registered encoder. Both contrasts failed the fixed criterion despite small gains in pooled AP and AP lift. This study establishes that the directional gain observed in the smaller held-out volumetric comparison did not translate into a consistent improvement with the tested larger dual-cohort training design. The results are reported separately because the training and evaluation protocols differ.
+
+## Scientific decision
+
+The reference encoder–decoder remains the release candidate. The strongest observed profile and volumetric scores were obtained on reused development regions or previously used held-out cohort subsets, and their advantages were inconsistent across scrolls, seeds or secondary metrics. Consequently, the current evidence supports software reproducibility and a bounded set of comparative development findings, with independent localization performance and the reliability of the CT-derived surface landmark still open scientific questions.
+
 ## Software verification
 
 The reference implementation passed the following functional checks on the tested CPU environment.
