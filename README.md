@@ -58,6 +58,10 @@ The reference encoder–decoder takes the central 48 CT depths, using masked sup
 | Scope of model and software | [Model card](MODEL_CARD.md), [Limitations](LIMITATIONS.md), [Status](STATUS.md) |
 | Community resources and development | [References](REFERENCES.md), [Roadmap](ROADMAP.md), [Changelog](CHANGELOG.md) |
 
+## Research use and disclaimer
+
+AshReader is experimental research software provided as is, without warranties to the extent permitted by applicable law. Users are responsible for their use and independent validation of results. See the [disclaimer](DISCLAIMER.md) for the full warranty and liability notice.
+
 ## Publication and citation
 
 Software licensing and citation metadata remain pending owner approval. Dataset and model-weight distribution require separate provenance and rights review. Scientific predictions need evaluation and human interpretation before use as evidence of readable ink. See [citation information](CITATION.cff).
