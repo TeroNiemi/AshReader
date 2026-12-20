@@ -64,4 +64,4 @@ AshReader is experimental research software provided as is, without warranties t
 
 ## Publication and citation
 
-Software licensing and citation metadata remain pending owner approval. Dataset and model-weight distribution require separate provenance and rights review. Scientific predictions need evaluation and human interpretation before use as evidence of readable ink. See [citation information](CITATION.cff).
+AshReader source code and associated software documentation are released under the [MIT License](LICENSE) (Copyright © 2026 Tero Niemi). Citation metadata remains pending final author review. Dataset and model-weight distribution require separate provenance and rights review. Scientific predictions need evaluation and human interpretation before use as evidence of readable ink. See [citation information](CITATION.cff).

@@ -21,6 +21,7 @@
 | Independent cross-scroll evaluation | Pending |
 | Additional community formats and hosted model interoperability | Pending verification |
 | Public weights and data artifacts | Pending rights review |
-| Software license and citation approval | Pending |
+| Software license | MIT (owner-approved) |
+| Citation metadata | Pending final author review |
 
 See [Results](RESULTS.md) for the scope of reported evidence and [Limitations](LIMITATIONS.md) for scientific context.

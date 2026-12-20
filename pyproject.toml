@@ -7,6 +7,7 @@ name = "ashreader"
 version = "0.1.0rc1"
 description = "Reference CT ink-localization software for carbonized papyri"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.12"
 dependencies = ["numpy==2.3.5", "scikit-learn==1.8.0", "torch==2.9.1"]
 

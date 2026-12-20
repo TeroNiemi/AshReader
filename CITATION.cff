@@ -3,5 +3,6 @@ message: "Provisional software metadata; confirm authorship and citation details
 title: "AshReader: CT-based ink localization for carbonized Herculaneum papyri"
 type: software
 version: "0.1.0rc1"
+license: MIT
 authors:
   - name: "AshReader Project"

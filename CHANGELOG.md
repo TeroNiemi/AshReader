@@ -6,6 +6,7 @@
 - Reads local memory-mapped NumPy or unfiltered Zarr v2 arrays with a decoded-chunk cache; streams NPY probabilities or uncompressed grayscale TIFF strips, with SHA-256 completion receipts.
 - Provides a configurable Python model adapter, controlled CPU backend benchmark, real-data engineering parity evidence and end-to-end synthetic examples.
 - Documents supported formats, memory limits, model-evaluation scope and measured performance.
+- Releases the software under the MIT License and documents research-use and warranty limitations.
 
 ## 0.1.0rc1 — reference implementation candidate
 
