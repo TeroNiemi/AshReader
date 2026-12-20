@@ -14,6 +14,16 @@ AshReader accepts pre-aligned surface-normal CT tiles and surfaces. Training use
 
 The validity mask must contain at least one valid pixel. Values outside the mask do not contribute to training or evaluation. Input labels are never supplied as model features.
 
+## Source attribution and permissions
+
+The reported research uses surface-aligned CT inputs and ink annotations from the Vesuvius Challenge ink-labels collection, including PHerc. Paris. 4, PHerc. 1667 and PHerc. 139. Scroll annotations are research labels, and their provenance and uncertainty should be considered when interpreting metrics. The historical local acquisition path identifies the Vesuvius Challenge collection; its exact release revision and underlying scan-by-scan licensing have not been independently established.
+
+- See the [official curated dataset documentation](https://scrollprize.org/data_datasets) and [dataset citation guidance](https://scrollprize.org/data#how-to-cite).
+- The general data portal lists CC BY-NC 4.0 with asset-specific exceptions, and the ink-labels documentation directs users to the [data-server license](https://dl.ash2txt.org/LICENSE.txt). Verify the terms applicable to each specific artifact and authorization before any redistribution, including derived CT imagery or annotated masks.
+- Cite the Vesuvius Challenge data source and the EduceLab-Scrolls dataset where applicable, as described in [References](REFERENCES.md). Obtain written authorization before releasing any discovery of previously hidden text or related code subject to the data agreement.
+
+The AshReader MIT license applies to original project software and its associated documentation. The repository provides aggregate evaluation results, software and synthetic examples; it does not distribute CT tiles, ink annotations, real prediction images or trained weights. Reproducing the real-data benchmark requires independent access to the relevant inputs and compatible checkpoint. The repository makes no claim that any hidden text has been newly recovered.
+
 ## Preparation
 
 For already aligned arrays, use `python -m ashreader pack --volume volume.npy --labels labels.npy --mask mask.npy --output tile.npy`.
